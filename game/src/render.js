@@ -181,6 +181,23 @@ function drawUnits(ctx, ox, oy, tw, th, resolvedVerb) {
     ox + 5.5 * tw, oy + 5.28 * th, '#8a6d00');
   drawBeetle(ctx, ox + 6.5 * tw, oy + 4.0 * th);
   label(ctx, 'BLIGHT BEETLE', 14, ox + 6.5 * tw, oy + 4.68 * th, '#555555');
+  // movement is positioning on roots: Pip selected, his move-4
+  // range runs along the root network, dots price each tile.
+  ctx.strokeStyle = GOLD; ctx.lineWidth = 4; ctx.setLineDash([8, 6]);
+  ctx.beginPath();
+  ctx.ellipse(ox + 3.5 * tw, oy + 3.5 * th, 1.55 * tw, 1.18 * th, 0, 0, Math.PI * 2);
+  ctx.stroke(); ctx.setLineDash([]);
+  roundRect(ctx, ox + 4.62 * tw, oy + 3.30 * th, 128, 22, 6, '#8a6d00');
+  text(ctx, 'PIP move 4 on roots', ox + 4.62 * tw + 64, oy + 3.30 * th + 11, 12.5, PAPER, 900, 'center');
+  for (const [c, r, n] of [[4.5, 2.0, 2], [4.5, 4.5, 2], [2.5, 4.0, 2], [5.5, 5.0, 4], [1.5, 4.5, 4]]) {
+    const x = ox + c * tw, y = oy + r * th;
+    ctx.fillStyle = GOLD;
+    ctx.beginPath(); ctx.arc(x, y, 11, 0, Math.PI * 2); ctx.fill();
+    text(ctx, String(n), x, y, 12, INK, 900, 'center');
+  }
+  // in-world exact preview tag on the threatened unit
+  roundRect(ctx, ox + 3.78 * tw, oy + 2.78 * th, 118, 22, 6, BLIGHT);
+  text(ctx, 'preview 12 = DEAD', ox + 3.78 * tw + 59, oy + 2.78 * th + 11, 12.5, PAPER, 900, 'center');
   // turn rail with numeric intents
   roundRect(ctx, ox, oy + 6 * th + 2, tw * 8, 26, 7, DEEP);
   text(ctx, 'TURN 8 · blight 12 -> PIP · beetle bite 7 -> BRAM · sap heal 4/turn',
